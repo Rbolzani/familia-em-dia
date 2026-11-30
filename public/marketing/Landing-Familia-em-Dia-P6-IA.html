@@ -1837,5 +1837,29 @@ if (window.IntersectionObserver) {
   },true);
 })();
 </script>
+<script>
+/* Link direto para uma seção (ex.: anúncio "Veja funcionando" → /#planos).
+   O salto nativo do navegador acontece antes de a página terminar de montar e
+   cai no lugar errado (no fim da página); aqui o salto é refeito depois do
+   carregamento, sem rolagem suave, e repetido quando o layout ainda se mexe. */
+(function(){
+  var h=location.hash; if(!h||h.length<2) return;
+  var alvo; try{ alvo=document.querySelector(h) }catch(e){ return }
+  if(!alvo) return;
+  function ir(){
+    if(!alvo) return;
+    var html=document.documentElement, antes=html.style.scrollBehavior;
+    html.style.scrollBehavior='auto';
+    alvo.scrollIntoView({block:'start'});
+    html.style.scrollBehavior=antes;
+  }
+  if(document.readyState==='complete') ir(); else window.addEventListener('load', ir);
+  [300, 900, 1800].forEach(function(ms){ setTimeout(function(){
+    if(alvo && Math.abs(alvo.getBoundingClientRect().top)>4) ir();
+  }, ms) });
+  // se a pessoa começar a rolar, não puxa mais
+  ['wheel','touchstart','keydown'].forEach(function(t){ window.addEventListener(t,function(){ alvo=null },{once:true,passive:true}) });
+})();
+</script>
 </body>
 </html>
