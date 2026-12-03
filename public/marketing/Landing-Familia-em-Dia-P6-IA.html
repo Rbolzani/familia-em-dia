@@ -979,24 +979,12 @@
   .hx-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600;color:#CFE6E1}
   .hx-trust span::before{content:"✓ ";color:#7FE3D6;font-weight:800}
   .hx-more{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#9FD9CF;border-bottom:1px solid rgba(159,217,207,.4)}
-  .hx-phone-wrap{display:flex;justify-content:center}
-  .hx-phone{width:330px;height:640px;border-radius:46px;background:#0E0E0E;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
-  .hx-screen{width:100%;height:100%;border-radius:36px;background:#F8F3EA;overflow:hidden;position:relative;padding:26px 18px;color:var(--ink)}
-  .hx-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-  .hx-top .t{font-weight:800;font-size:18px;color:#2C4A2E}
-  .hx-top .av{width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
-  .hx-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
-  .hx-input{border-radius:18px;padding:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07);font-size:13px;line-height:1.45;opacity:0;transform:translateY(10px);transition:all .5s}
-  .hx-card{margin-top:12px;background:#fff;border-radius:16px;padding:12px 14px;border-left:7px solid var(--coral);box-shadow:0 4px 14px rgba(0,0,0,.07);opacity:0;transform:translateX(40px);transition:all .5s}
-  .hx-card .q{font-size:11.5px;font-weight:600;color:var(--muted)}
-  .hx-card .o{font-size:16px;font-weight:800;color:var(--ink);line-height:1.3}
-  .hx-card .w{font-size:12px;color:var(--muted)}
-  .hx-zap{position:absolute;left:12px;right:12px;bottom:18px;background:#DCF8C6;border-radius:16px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-size:12.5px;line-height:1.5;opacity:0;transform:translateY(30px);transition:all .5s}
-  .hx-zap .h{font-size:11px;font-weight:700;color:#075E54;margin-bottom:4px}
-  .hx-screen.s1 .hx-input,.hx-screen.s2 .hx-c1,.hx-screen.s3 .hx-c2,.hx-screen.s4 .hx-zap{opacity:1;transform:none}
-  .hx-wave{display:flex;align-items:center;gap:3px;height:30px}
-  .hx-wave i{display:block;width:4px;border-radius:2px;background:#0F766E}
-  @media (prefers-reduced-motion:reduce){.hx-input,.hx-card,.hx-zap{transition:none}}
+  /* desktop: foto estática de uma tela real do app (a demonstração fica em "Veja funcionando") */
+  .hx-phone-wrap{display:flex;justify-content:center;position:relative}
+  .hx-phone-wrap::before{content:"";position:absolute;width:440px;height:440px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(127,227,214,.28),transparent 68%)}
+  .hx-phone{position:relative;width:320px;border-radius:48px;background:#0E0E0E;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 2px #2a2a2a}
+  .hx-phone::after{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0E0E0E}
+  .hx-phone img{display:block;width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:38px}
   @media (max-width:880px){
     .hx-in{grid-template-columns:1fr;gap:34px;padding:34px 18px 48px;text-align:center}
     .hx-sub{margin:0 auto 24px;font-size:17px}
@@ -1040,15 +1028,8 @@
       <div class="hx-trust"><span>Cancele quando quiser</span><span>Sem fidelidade</span></div>
       <a href="#planos" class="hx-more">Comparar os planos ↓</a>
     </div>
-    <div class="hx-phone-wrap" aria-hidden="true">
-      <div class="hx-phone"><div class="hx-screen" id="hx-screen">
-        <div class="hx-top"><span class="t">Família em Dia</span><span class="av">M</span></div>
-        <div class="hx-label" id="hx-label"></div>
-        <div class="hx-input" id="hx-input"></div>
-        <div class="hx-card hx-c1" id="hx-c1"></div>
-        <div class="hx-card hx-c2" id="hx-c2"></div>
-        <div class="hx-zap"><div class="h">Família em Dia · 07:00</div><div id="hx-zap"></div></div>
-      </div></div>
+    <div class="hx-phone-wrap">
+      <div class="hx-phone"><img src="/tutorial/inicio.jpg" width="780" height="1560" loading="lazy" alt="Tela inicial do app Família em Dia com as provas da semana"></div>
     </div>
   </div>
 </section>
@@ -1058,26 +1039,11 @@
 (function(){
   var V={
     geral:{h1:'Mães e pais sem tempo: <em>nunca mais</em> esqueça nada dos filhos.',
-      sub:'Prova, vacina, quem busca: o assistente lembra por você e avisa no <b>WhatsApp</b>.',
-      label:'🎙️ Do seu áudio',
-      input:'<div class="hx-wave"></div><div style="margin-top:8px;font-style:italic;color:#5E726F">"Pedro tem prova de ciências quinta às 8 e reunião de pais dia 20 às 19h."</div>',
-      c1:['Quinta · 8h20','Prova de ciências','Pedro · Escola','#5B8DEF'],
-      c2:['Terça, 20/10 · 19h','Reunião de pais','Escola','#F4A93C'],
-      zap:'🎒 Escola 7h30 · leva: Rafael<br>🏊 Natação 17h · busca: Rafael<br>📘 Prova de ciências amanhã'},
+      sub:'Prova, vacina, quem busca: o assistente lembra por você e avisa no <b>WhatsApp</b>.'},
     tempo:{h1:'Mães e pais sem tempo: pare de carregar a rotina dos filhos <em>na cabeça</em>.',
-      sub:'O app lembra de tudo e entrega o <b>dia pronto às 7h no WhatsApp</b>.',
-      label:'📋 Sua semana, organizada',
-      input:'<div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px"><span>💉 Vacina da Helena · quinta</span><span>🎒 Levar cartolina azul · amanhã</span><span>🚗 Quem busca às 18h? · hoje</span></div>',
-      c1:['Hoje · 18h','Natação · busca: Rafael ✓','Helena','#2C4A2E'],
-      c2:['Quinta · 9h','Vacina da Helena','Saúde · Lembrete','#FF6B5C'],
-      zap:'🏊 Natação 17h · busca: Rafael ✓<br>🎒 Levar cartolina azul<br>💉 Vacina da Helena na quinta'},
+      sub:'O app lembra de tudo e entrega o <b>dia pronto às 7h no WhatsApp</b>.'},
     audio:{h1:'Mães e pais na correria: um <em>áudio</em> e está tudo na agenda.',
-      sub:'Lembrou no trânsito? Fale. O app organiza e avisa no <b>WhatsApp</b>.',
-      label:'🎙️ Do seu áudio',
-      input:'<div class="hx-wave"></div><div style="margin-top:8px;font-style:italic;color:#5E726F">"Pediatra da Helena quinta às três e meia, levar o cartão de vacina."</div>',
-      c1:['Quinta · 15h30','Pediatra','Helena · Saúde','#FF6B5C'],
-      c2:['Lembrete','Levar o cartão de vacina','Helena','#5A8C5E'],
-      zap:'🩺 Pediatra às 15h30, Helena<br>💉 Levar o cartão de vacina<br>📚 Entregar trabalho de ciências'}
+      sub:'Lembrou no trânsito? Fale. O app organiza e avisa no <b>WhatsApp</b>.'}
   };
   var MAPA={c06:'tempo',c08:'tempo','rotina-b':'tempo',tempo:'tempo','falta-de-tempo':'tempo',
             c02:'audio',c05:'audio',farol:'audio',audio:'audio'};
@@ -1086,18 +1052,6 @@
   var v=V[chave];
   function $(id){return document.getElementById(id)}
   if(chave!=='geral'){$('hx-h1').innerHTML=v.h1;$('hx-sub').innerHTML=v.sub}
-  $('hx-label').textContent=v.label;$('hx-input').innerHTML=v.input;
-  function card(el,c){el.innerHTML='<div class="q">'+c[0]+'</div><div class="o">'+c[1]+'</div><div class="w">'+c[2]+'</div>';el.style.borderLeftColor=c[3]}
-  card($('hx-c1'),v.c1);card($('hx-c2'),v.c2);$('hx-zap').innerHTML=v.zap;
-  var w=document.querySelector('.hx-wave');
-  if(w){var h='';for(var i=0;i<30;i++){h+='<i style="height:'+(8+Math.abs(Math.sin(i*1.7)*16)+Math.abs(Math.cos(i*.6)*6))+'px"></i>'}w.innerHTML=h}
-  var tela=$('hx-screen'),timers=[];
-  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function passo(n,t){timers.push(setTimeout(function(){var c='hx-screen';for(var i=1;i<=n;i++)c+=' s'+i;tela.className=c},t))}
-  function anima(){timers.forEach(clearTimeout);timers=[];
-    if(reduz){tela.className='hx-screen s1 s2 s3 s4';return}
-    tela.className='hx-screen';passo(1,300);passo(2,1500);passo(3,2300);passo(4,3300);timers.push(setTimeout(anima,8000))}
-  anima();
   // registra qual versão a pessoa viu (Vercel Analytics, sem cookies)
   try{window.va&&window.va('event',{name:'hero_versao',data:{versao:chave}})}catch(e){}
 })();
