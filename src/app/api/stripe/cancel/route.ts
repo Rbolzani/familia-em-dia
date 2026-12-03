@@ -4,6 +4,7 @@ import { stripe } from '@/lib/stripe'
 import { reconcileUserFromStripe } from '@/lib/stripe-sync'
 import { janelaArrependimento, reembolsarEEncerrar, agendarFimDaAssinatura, reativarAssinatura } from '@/lib/stripe-arrependimento'
 import { avisarCancelamento } from '@/lib/avisos-conta'
+import { avisarFundadorDoCancelamento } from '@/lib/aviso-cancelamento-fundador'
 
 // Cancela (ou reativa) a assinatura vigente do usuário direto via API do Stripe.
 // Não depende do portal externo — controle total dentro do app.
@@ -83,6 +84,8 @@ export async function POST(request: Request) {
           (reembolsado / 100).toFixed(2), user.id,
           creditoZerado ? ` (crédito de R$ ${(creditoZerado / 100).toFixed(2)} anulado)` : '')
         await avisarCancelamento(user.id).catch(e => console.error('[stripe-cancel] confirmação:', e))
+        await avisarFundadorDoCancelamento(admin, user.id, { forma: 'cancelou', motivo: feedback, comentario: comment })
+          .catch(e => console.error('[stripe-cancel] aviso ao fundador:', e))
         return NextResponse.json({ ok: true, reembolsado, creditoZerado })
       }
     }
@@ -111,6 +114,10 @@ export async function POST(request: Request) {
 
     // Confirmação clara do cancelamento (E6 + WhatsApp) — só no modelo novo.
     if (!reactivate) await avisarCancelamento(user.id).catch(e => console.error('[stripe-cancel] confirmação:', e))
+
+    // Aviso ao Rogério com motivo e celular, para ele falar com a pessoa.
+    if (!reactivate) await avisarFundadorDoCancelamento(admin, user.id, { forma: 'cancelou', motivo: feedback, comentario: comment })
+      .catch(e => console.error('[stripe-cancel] aviso ao fundador:', e))
 
     return NextResponse.json({ ok: true })
   } catch (err) {

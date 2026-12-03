@@ -4,6 +4,7 @@ import { fundadorLogado } from '@/lib/admin'
 import { montarPainel } from '@/lib/admin-painel'
 import { formatPhoneBR } from '@/lib/cpf'
 import TesteAvisoBotao from './TesteAvisoBotao'
+import { linkWhatsApp } from '@/lib/aviso-cancelamento-fundador'
 
 // Nunca em cache e nunca indexada: a resposta depende de quem está logado e
 // traz dados pessoais de todos os clientes.
@@ -28,6 +29,18 @@ function haQuanto(iso: string | null) {
   if (dias === 1) return 'ontem'
   return `há ${dias} dias`
 }
+// Contato de quem cancelou: celular com link para o WhatsApp, senão o e-mail.
+function Contato({ celular, email }: { celular: string | null; email: string }) {
+  const wa = linkWhatsApp(celular)
+  if (celular && wa) return <a className="adm-wa" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp {formatPhoneBR(celular)}</a>
+  return email ? <span className="adm-linha2">{email}</span> : null
+}
+const RECENTE_DIAS = 7
+function recentesDe<T extends { canceladoEm: string }>(lista: T[]): T[] {
+  const desde = Date.now() - RECENTE_DIAS * 86_400_000
+  return lista.filter(c => new Date(c.canceladoEm).getTime() >= desde)
+}
+
 function uso(filhos: number, atividades: number) {
   if (filhos === 0) return 'sem filho cadastrado'
   return `${filhos} ${filhos === 1 ? 'filho' : 'filhos'} · ${atividades} ${atividades === 1 ? 'atividade' : 'atividades'}`
@@ -67,6 +80,24 @@ export default async function AdminPage() {
       </header>
 
       {p.avisos.map(a => <p key={a} className="adm-aviso">{a}</p>)}
+
+      {(() => {
+        // Destaque: quem cancelou nos últimos dias, para chamar no mesmo dia.
+        const recentes = recentesDe(p.cancelamentos)
+        if (recentes.length === 0) return null
+        return (
+          <section className="adm-alerta" aria-label="Cancelamentos recentes">
+            <h2>{recentes.length === 1 ? '1 cancelamento' : `${recentes.length} cancelamentos`} nos últimos {RECENTE_DIAS} dias</h2>
+            {recentes.map((c, i) => (
+              <div className="adm-alerta-linha" key={c.nome + c.canceladoEm + i}>
+                <b>{c.nome}</b> · {haQuanto(c.canceladoEm)} · {c.motivo ?? 'sem motivo'}
+                {c.comentario && <q>{c.comentario}</q>}
+                <Contato celular={c.celular} email={c.email} />
+              </div>
+            ))}
+          </section>
+        )
+      })()}
 
       <section aria-label="Resumo">
         <div className="adm-numeros">
@@ -446,6 +477,7 @@ export default async function AdminPage() {
                 {c.motivo && <> · motivo: {c.motivo}</>}
               </span>
               {c.comentario && <q>{c.comentario}</q>}
+              <Contato celular={c.celular} email={c.email} />
             </div>
           ))}
         </section>
@@ -505,6 +537,12 @@ const CSS = `
 .adm-ver{font-size:12.5px;color:rgba(26,43,28,.42);margin:10px 2px 0}
 .adm-vazio{font-size:13.5px;color:rgba(26,43,28,.55);margin:4px 0 0}
 .adm-duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.adm-alerta{background:#FFF1EC;border:1px solid #F4B9A6;border-radius:16px;padding:14px 16px}
+.adm-alerta h2{font-size:15px;margin:0 0 6px;color:#A33A1F}
+.adm-alerta-linha{padding:6px 0;border-top:1px solid rgba(163,58,31,.15)}
+.adm-alerta-linha:first-of-type{border-top:0}
+.adm-alerta-linha q{display:block;font-size:13.5px;color:rgba(26,43,28,.62);margin-top:2px;quotes:"“" "”"}
+.adm-wa{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:700;color:#128C4A;text-decoration:none;border-bottom:1px solid rgba(18,140,74,.35)}
 .adm-motivo{padding:11px 0;border-bottom:1px solid rgba(61,102,65,.18)}
 .adm-motivo:last-child{border-bottom:0;padding-bottom:0}
 .adm-motivo:first-of-type{padding-top:0}

@@ -7,6 +7,7 @@
 import type Stripe from 'stripe'
 import { stripe, planoDoPreco, ehPrecoLancamento } from '@/lib/stripe'
 import { createAdminClient } from '@/lib/supabase/server'
+import { MOTIVOS_CANCELAMENTO } from '@/lib/aviso-cancelamento-fundador'
 
 const DIA = 86_400_000
 
@@ -69,6 +70,8 @@ export interface LinhaPagamentoNaoConcluido {
 }
 export interface LinhaCancelamento {
   nome: string; plano: string; canceladoEm: string; dias: number
+  /** Para o Rogério chamar a pessoa (null se a conta foi excluída ou não há celular). */
+  email: string; celular: string | null
   motivo: string | null; comentario: string | null; reembolsado: boolean
   /** Cancelada ainda no teste grátis: nunca houve cobrança, e o acesso segue até o fim do teste. */
   noTeste: boolean
@@ -122,11 +125,7 @@ export interface PainelNegocio {
   avisos: string[]
 }
 
-const MOTIVOS: Record<string, string> = {
-  too_expensive: 'está caro', unused: 'não usa o suficiente', missing_features: 'faltou um recurso',
-  switched_service: 'foi para outro serviço', too_complex: 'achou complicado',
-  low_quality: 'teve problemas com o app', customer_service: 'atendimento', other: 'outro motivo',
-}
+const MOTIVOS = MOTIVOS_CANCELAMENTO
 const PLANO: Record<string, string> = { basico: 'Básico', familia: 'Família', plus: 'Família Plus' }
 const ORIGEM: Record<string, string> = { app: 'App (tela Planos)', whatsapp: 'WhatsApp', email: 'E-mail' }
 
@@ -244,6 +243,7 @@ export async function montarPainel(): Promise<PainelNegocio> {
       userId: u?.id ?? null,
       nome: p?.full_name || c?.name || '(conta excluída)',
       email: u?.email || c?.email || '',
+      celular: (u ? perfilDe.get(u.id)?.phone : null) || c?.phone || null,
     }
   }
   const descreve = (s: Stripe.Subscription) => {
@@ -369,6 +369,7 @@ export async function montarPainel(): Promise<PainelNegocio> {
       const fb = s.cancellation_details?.feedback ?? null
       return {
         nome: q.nome, plano: `${d.plano} ${d.periodo.toLowerCase()}`,
+        email: q.email, celular: q.celular,
         canceladoEm: iso(fim) as string,
         dias: Math.max(0, Math.round((fim - s.start_date) / 86_400)),
         motivo: fb ? (MOTIVOS[fb] ?? fb) : null,

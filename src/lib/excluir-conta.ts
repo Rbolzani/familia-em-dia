@@ -7,6 +7,7 @@ import { createAdminClient } from '@/lib/supabase/server'
 import { buscarTodas } from '@/lib/paginacao'
 import { stripe } from '@/lib/stripe'
 import { janelaArrependimento, reembolsarEEncerrar } from '@/lib/stripe-arrependimento'
+import { avisarFundadorDoCancelamento } from '@/lib/aviso-cancelamento-fundador'
 
 /**
  * Cancela a cobrança do usuário no Stripe, na hora e sem reembolso de período
@@ -24,7 +25,7 @@ import { janelaArrependimento, reembolsarEEncerrar } from '@/lib/stripe-arrepend
 export async function encerrarCobranca(
   admin: ReturnType<typeof createAdminClient>,
   userId: string,
-): Promise<void> {
+): Promise<number> {
   const { data: row } = await admin
     .from('subscriptions')
     .select('stripe_customer_id')
@@ -32,19 +33,19 @@ export async function encerrarCobranca(
     .maybeSingle()
 
   const customerId = row?.stripe_customer_id as string | null | undefined
-  if (!customerId) return   // nunca assinou: nada a encerrar
+  if (!customerId) return 0   // nunca assinou: nada a encerrar
 
   const listas = await Promise.all(['active', 'trialing', 'past_due', 'unpaid'].map(st =>
     stripe.subscriptions.list({ customer: customerId, status: st as 'active', limit: 20 })))
   const vivas = listas.flatMap(l => l.data)
-  if (vivas.length === 0) return
+  if (vivas.length === 0) return 0
 
   if (vivas.every(s => !s.trial_end)) {
     const janela = await janelaArrependimento(customerId, vivas.map(s => s.id))
     if (janela.dentro) {
       const { reembolsado } = await reembolsarEEncerrar(janela, vivas, customerId)
       console.warn('[delete-account] arrependimento: R$ %s devolvidos', (reembolsado / 100).toFixed(2))
-      return
+      return vivas.length
     }
   }
 
@@ -60,6 +61,7 @@ export async function encerrarCobranca(
     await stripe.subscriptions.cancel(s.id)
   }
   console.warn('[delete-account] %d assinatura(s) canceladas no Stripe', vivas.length)
+  return vivas.length
 }
 
 /**
@@ -165,11 +167,19 @@ export async function excluirConta(
     //
     // Se o Stripe não responder, a exclusão PARA. Apagar a conta deixando a
     // cobrança de pé é irreversível para a pessoa; adiar alguns minutos, não.
+    // Aviso ao Rogério: montado ANTES da limpeza (o passo 4 apaga nome e
+    // celular). Só sai se havia assinatura viva — a exclusão automática do
+    // cron (conta pausada há 90 dias) não tem nenhuma e não gera e-mail.
+    let encerradas = 0
     try {
-      await encerrarCobranca(admin, userId)
+      encerradas = await encerrarCobranca(admin, userId)
     } catch (e) {
       console.error('[delete-account] falha ao encerrar cobrança no Stripe:', e)
       return { ok: false, motivo: 'stripe' }
+    }
+    if (encerradas > 0) {
+      await avisarFundadorDoCancelamento(admin, userId, { forma: 'excluiu' })
+        .catch(e => console.error('[delete-account] aviso ao fundador:', e))
     }
 
     // 4. Limpeza do banco (excluir_conta: mesmo corpo de delete_my_account,
