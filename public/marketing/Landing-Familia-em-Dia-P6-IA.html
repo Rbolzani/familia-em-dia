@@ -20,7 +20,13 @@
     --container:1140px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{overflow-x:clip}
+  section[id]{scroll-margin-top:70px}
+  .nav-links a{white-space:nowrap}
+  @media (max-width:1180px){.nav-links{gap:20px}.nav-links a{font-size:14px}}
+  /* telas médias: menu enxuto para caber ao lado dos botões */
+  @media (max-width:1040px) and (min-width:761px){.nav-links .nav-opc{display:none}}
   body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;-webkit-font-smoothing:antialiased}
   img{max-width:100%;display:block}
   a{color:inherit;text-decoration:none}
@@ -754,7 +760,10 @@
     .btn{font-size:16px;padding:15px 24px}
     .btn-lg{font-size:17px;padding:17px 30px}
     /* Botão da navbar: menor e retangular no mobile */
-    .nav-cta .btn{font-size:13px !important;padding:8px 16px !important;border-radius:10px !important}
+    .nav-cta .btn{font-size:13px !important;padding:6px 12px !important;line-height:1.2 !important;border-radius:9px !important}
+    /* barra do topo sempre visível no celular (sticky falhava em alguns navegadores) */
+    header.nav{position:fixed;left:0;right:0;top:0}
+    body{padding-top:70px}
 
     /* STRIP */
     .strip{padding:18px 0}
@@ -1000,8 +1009,9 @@
   <div class="container nav-in">
     <a href="#" class="logo"><img class="mark" src="/marketing/familia-em-dia-icone.svg" alt=""><img class="word" src="/marketing/familia-em-dia-logotipo-escuro.svg" alt="Família em Dia"></a>
     <nav class="nav-links">
-      <a href="#recursos">O app</a>
-      <a href="#produto">Diferenciais</a>
+      <a href="#recursos">Recursos</a>
+      <a href="#vitrine" class="nav-opc">Veja funcionando</a>
+      <a href="#seguranca" class="nav-opc">Segurança</a>
       <a href="#planos">Planos</a>
       <a href="#faq">Dúvidas</a>
       <a href="/auth/login" class="only-mobile-nav">Entrar</a>
@@ -1020,7 +1030,7 @@
     <div>
       <h1 id="hx-h1">Mães e pais sem tempo: <em>nunca mais</em> esqueça nada dos filhos.</h1>
       <p class="hx-sub" id="hx-sub">Prova, vacina, quem busca: o assistente lembra por você e avisa no <b>WhatsApp</b>.</p>
-      <a href="/auth/signup?plano=familia" class="btn btn-primary hx-cta">Começar meus 14 dias grátis →</a>
+      <a href="/auth/signup?plano=familia" class="btn btn-primary hx-cta">Começar meus 14 dias grátis</a>
       <p class="hx-note"><b>14 dias grátis</b>, depois R$ 24,90/mês.</p>
       <div class="hx-trust"><span>Cancele quando quiser</span><span>Sem fidelidade</span></div>
       <a href="#planos" class="hx-more">Comparar os planos ↓</a>
@@ -1469,7 +1479,7 @@ if (window.IntersectionObserver) {
 </script>
 
 <!-- ============ (v) SEGURANÇA ============ -->
-<section class="sec dark">
+<section class="sec dark" id="seguranca">
   <div class="container">
     <div class="sec-head center">
       <span class="eyebrow" style="justify-content:center;color:#7FE3D6"><span class="dot"></span>Segurança em primeiro lugar</span>
