@@ -760,7 +760,10 @@
     .btn{font-size:16px;padding:15px 24px}
     .btn-lg{font-size:17px;padding:17px 30px}
     /* Botão da navbar: menor e retangular no mobile */
-    .nav-cta .btn{font-size:13px !important;padding:6px 12px !important;line-height:1.2 !important;border-radius:9px !important}
+    .nav-cta .btn{font-size:13px !important;padding:6px 12px !important;line-height:1.2 !important;border-radius:9px !important;white-space:nowrap}
+    /* botão encostado no menu, longe da logo */
+    .nav-cta{gap:4px;margin-left:auto;flex-shrink:0}
+    .burger{padding:8px 4px 8px 6px}
     /* barra do topo sempre visível no celular (sticky falhava em alguns navegadores) */
     header.nav{position:fixed;left:0;right:0;top:0}
     body{padding-top:70px}
