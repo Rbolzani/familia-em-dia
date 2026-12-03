@@ -979,19 +979,16 @@
   .hx-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600;color:#CFE6E1}
   .hx-trust span::before{content:"✓ ";color:#7FE3D6;font-weight:800}
   .hx-more{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#9FD9CF;border-bottom:1px solid rgba(159,217,207,.4)}
-  /* desktop: foto estática de uma tela real do app (a demonstração fica em "Veja funcionando") */
-  .hx-phone-wrap{display:flex;justify-content:center;position:relative}
-  .hx-phone-wrap::before{content:"";position:absolute;width:440px;height:440px;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(127,227,214,.28),transparent 68%)}
-  .hx-phone{position:relative;width:320px;border-radius:48px;background:#0E0E0E;padding:11px;box-shadow:0 40px 90px rgba(0,0,0,.5),inset 0 0 0 2px #2a2a2a}
-  .hx-phone::after{content:"";position:absolute;top:20px;left:50%;transform:translateX(-50%);width:84px;height:22px;border-radius:12px;background:#0E0E0E}
-  .hx-phone img{display:block;width:100%;height:auto;aspect-ratio:1/2;object-fit:cover;object-position:top;border-radius:38px}
+  /* foto de anúncio: mãe mostrando a tela Início real do app (composição sobre tela verde) */
+  .hx-phone-wrap{display:flex;justify-content:center}
+  .hx-foto{width:min(100%,500px);border-radius:28px;overflow:hidden;box-shadow:0 40px 90px rgba(0,0,0,.45)}
+  .hx-foto img{display:block;width:100%;height:auto}
   @media (max-width:880px){
-    .hx-in{grid-template-columns:1fr;gap:34px;padding:34px 18px 48px;text-align:center}
+    .hx-in{grid-template-columns:1fr;gap:28px;padding:34px 18px 40px;text-align:center}
     .hx-sub{margin:0 auto 24px;font-size:17px}
     .hx-trust{justify-content:center}
     .hx-cta{width:100%;max-width:360px;justify-content:center}
-    /* no celular a demonstração repete a seção "Veja funcionando": só no computador */
-    .hx-phone-wrap{display:none}
+    .hx-foto{width:100%;border-radius:22px}
   }
   @media (max-width:420px){.hx h1{font-size:32px}}
 </style>
@@ -1029,7 +1026,7 @@
       <a href="#planos" class="hx-more">Comparar os planos ↓</a>
     </div>
     <div class="hx-phone-wrap">
-      <div class="hx-phone"><img src="/tutorial/inicio.jpg" width="780" height="1560" loading="lazy" alt="Tela inicial do app Família em Dia com as provas da semana"></div>
+      <div class="hx-foto"><img src="/marketing/assets/mae-usando-app.jpg" width="1080" height="1440" alt="Mãe sorrindo mostra a tela inicial do app Família em Dia; ao fundo, o filho toma café com a mochila da escola"></div>
     </div>
   </div>
 </section>
