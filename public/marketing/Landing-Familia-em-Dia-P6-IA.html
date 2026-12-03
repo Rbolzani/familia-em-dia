@@ -959,6 +959,52 @@
     .tst-track .car-slide{width:92vw}
     .swipe-hint{font-size:12.5px}
   }
+
+  /* ============ PRIMEIRA TELA v2 (03/12/2026) ============
+     Título por anúncio (utm_content/utm_campaign), botão direto para o cadastro
+     e demonstração no celular. Backup da tela anterior: tag git
+     backup-landing-pre-hero-v2. */
+  .hx{position:relative;overflow:hidden;color:#fff;background:
+      radial-gradient(900px 500px at 85% 10%,rgba(22,144,138,.35),transparent 60%),
+      radial-gradient(700px 500px at 0% 100%,rgba(255,107,92,.18),transparent 60%),
+      var(--green-ink)}
+  .hx-in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding:64px 24px 72px}
+  .hx h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.6vw,56px);line-height:1.08;letter-spacing:-.5px;margin:0 0 16px}
+  .hx h1 em{font-style:italic;color:var(--peach)}
+  .hx-sub{font-size:19px;line-height:1.55;color:#D7EEEA;max-width:540px;margin-bottom:28px}
+  .hx-sub b{color:#fff}
+  .hx-cta{font-size:18px;padding:17px 30px}
+  .hx-note{margin-top:12px;font-size:14px;line-height:1.5;color:#BFD8D3}
+  .hx-note b{color:#fff}
+  .hx-trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;font-weight:600;color:#CFE6E1}
+  .hx-trust span::before{content:"✓ ";color:#7FE3D6;font-weight:800}
+  .hx-more{display:inline-block;margin-top:16px;font-size:15px;font-weight:600;color:#9FD9CF;border-bottom:1px solid rgba(159,217,207,.4)}
+  .hx-phone-wrap{display:flex;justify-content:center}
+  .hx-phone{width:330px;height:640px;border-radius:46px;background:#0E0E0E;padding:12px;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+  .hx-screen{width:100%;height:100%;border-radius:36px;background:#F8F3EA;overflow:hidden;position:relative;padding:26px 18px;color:var(--ink)}
+  .hx-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .hx-top .t{font-weight:800;font-size:18px;color:#2C4A2E}
+  .hx-top .av{width:30px;height:30px;border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center}
+  .hx-label{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+  .hx-input{border-radius:18px;padding:14px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.07);font-size:13px;line-height:1.45;opacity:0;transform:translateY(10px);transition:all .5s}
+  .hx-card{margin-top:12px;background:#fff;border-radius:16px;padding:12px 14px;border-left:7px solid var(--coral);box-shadow:0 4px 14px rgba(0,0,0,.07);opacity:0;transform:translateX(40px);transition:all .5s}
+  .hx-card .q{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .hx-card .o{font-size:16px;font-weight:800;color:var(--ink);line-height:1.3}
+  .hx-card .w{font-size:12px;color:var(--muted)}
+  .hx-zap{position:absolute;left:12px;right:12px;bottom:18px;background:#DCF8C6;border-radius:16px;padding:12px 14px;box-shadow:0 10px 26px rgba(0,0,0,.18);font-size:12.5px;line-height:1.5;opacity:0;transform:translateY(30px);transition:all .5s}
+  .hx-zap .h{font-size:11px;font-weight:700;color:#075E54;margin-bottom:4px}
+  .hx-screen.s1 .hx-input,.hx-screen.s2 .hx-c1,.hx-screen.s3 .hx-c2,.hx-screen.s4 .hx-zap{opacity:1;transform:none}
+  .hx-wave{display:flex;align-items:center;gap:3px;height:30px}
+  .hx-wave i{display:block;width:4px;border-radius:2px;background:#0F766E}
+  @media (prefers-reduced-motion:reduce){.hx-input,.hx-card,.hx-zap{transition:none}}
+  @media (max-width:880px){
+    .hx-in{grid-template-columns:1fr;gap:34px;padding:34px 18px 48px;text-align:center}
+    .hx-sub{margin:0 auto 24px;font-size:17px}
+    .hx-trust{justify-content:center}
+    .hx-cta{width:100%;max-width:360px;justify-content:center}
+    .hx-phone{width:290px;height:560px}
+  }
+  @media (max-width:420px){.hx h1{font-size:32px}}
 </style>
 </head>
 <body>
@@ -976,95 +1022,86 @@
     </nav>
     <div class="nav-cta">
       <a href="/auth/login" class="btn btn-ghost-light">Entrar</a>
-      <a href="#planos" class="btn btn-primary">Assinar</a>
+      <a href="/auth/signup?plano=familia" class="btn btn-primary">Testar grátis</a>
       <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<!-- ============ HERO COM FUNDO EMOCIONAL ============ -->
-<section class="hero">
-
-  <!-- Camadas de fundo -->
-  <div class="hero-bg"></div>
-
-  <!-- Ilustração SVG: caos de elementos flutuando -->
-  <div class="hero-illus" aria-hidden="true">
-    <svg viewBox="0 0 1440 800" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="position:absolute;inset:0">
-      <defs>
-        <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0"    stop-color="#0E3230"/>
-          <stop offset="0.22" stop-color="#7B2E1C"/>
-          <stop offset="0.50" stop-color="#C96840"/>
-          <stop offset="0.74" stop-color="#E8A470"/>
-          <stop offset="1"    stop-color="#F5C99A"/>
-        </linearGradient>
-        <radialGradient id="hsun" cx="0.5" cy="0.5" r="0.5">
-          <stop offset="0"    stop-color="#FFF3DA"/>
-          <stop offset="0.40" stop-color="#FFE4B0" stop-opacity="0.9"/>
-          <stop offset="1"    stop-color="#FFD080" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <!-- Céu de pôr-do-sol -->
-      <rect width="1440" height="800" fill="url(#hsky)"/>
-      <!-- Sol com halo -->
-      <circle cx="1060" cy="290" r="320" fill="url(#hsun)" opacity=".55"/>
-      <circle cx="1060" cy="290" r="110" fill="#FFEBC6" opacity=".55"/>
-      <circle cx="1060" cy="290" r="62"  fill="#FFF5DC" opacity=".70"/>
-      <!-- Bokeh suave -->
-      <circle cx="220"  cy="200" r="22" fill="#fff" opacity=".08"/>
-      <circle cx="1340" cy="150" r="16" fill="#fff" opacity=".09"/>
-      <circle cx="120"  cy="400" r="12" fill="#fff" opacity=".07"/>
-      <circle cx="820"  cy="100" r="10" fill="#fff" opacity=".10"/>
-      <circle cx="1280" cy="380" r="14" fill="#fff" opacity=".07"/>
-      <!-- Chão / morro -->
-      <path d="M0 680 Q720 600 1440 680 L1440 800 L0 800 Z" fill="#0E3230"/>
-      <!-- Silhueta: mãe abraçando dois filhos (centro-direita) -->
-      <g fill="#0B2926" transform="translate(760,370)">
-        <!-- corpo mãe -->
-        <ellipse cx="130" cy="210" rx="54" ry="120"/>
-        <!-- cabeça mãe -->
-        <circle cx="130" cy="90"  r="44"/>
-        <circle cx="130" cy="50"  r="18"/>
-        <!-- braço esq envolvendo filho -->
-        <path d="M100 150 Q58 165 44 230" stroke="#0B2926" stroke-width="28" fill="none" stroke-linecap="round"/>
-        <!-- braço dir envolvendo filha -->
-        <path d="M160 150 Q202 165 216 230" stroke="#0B2926" stroke-width="28" fill="none" stroke-linecap="round"/>
-        <!-- filho esq -->
-        <ellipse cx="44"  cy="310" rx="34" ry="80"/>
-        <circle  cx="44"  cy="225" r="30"/>
-        <!-- filha dir -->
-        <ellipse cx="216" cy="310" rx="34" ry="80"/>
-        <circle  cx="216" cy="225" r="28"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- Scrim lateral suave -->
-  <div class="hero-scrim"></div>
-
-  <!-- Conteúdo -->
-  <div class="container hero-grid">
+<!-- ============ PRIMEIRA TELA v2 (03/12/2026) ============ -->
+<section class="hx" id="inicio">
+  <div class="container hx-in">
     <div>
-      <span class="eyebrow" style="color:#7FE3D6;font-size:15px"><span class="dot"></span>Para mães que carregam o mundo</span>
-      <h1>Existe um trabalho que ninguém vê.<br>E ele é <em>seu.</em></h1>
-      <p class="lead">Prova, vacina, uniforme, quem leva, quem busca: tudo na <em style="font-style:normal;color:#FFC9A6;font-weight:700">sua</em> cabeça. O <b style="color:#fff">Família em Dia</b> organiza a rotina dos seus filhos, com alertas e resumo diário no WhatsApp, para você parar de carregar tudo sozinha.</p>
-      <div class="hero-cta">
-        <a href="#planos" class="btn btn-primary btn-lg">Quero tirar esse peso →</a>
-        <a href="#recursos" class="btn btn-ghost-light btn-lg">Conhecer o app</a>
-      </div>
-      <div class="trust">
-        <span>✓ <b>14 dias grátis</b></span>
-        <span>✓ Cancele quando quiser</span>
-      </div>
+      <h1 id="hx-h1">Mães e pais sem tempo: <em>nunca mais</em> esqueça nada dos filhos.</h1>
+      <p class="hx-sub" id="hx-sub">Prova, vacina, quem busca: o assistente lembra por você e avisa no <b>WhatsApp</b>.</p>
+      <a href="/auth/signup?plano=familia" class="btn btn-primary hx-cta">Começar meus 14 dias grátis →</a>
+      <p class="hx-note"><b>14 dias grátis</b>, depois R$ 24,90/mês.</p>
+      <div class="hx-trust"><span>Cancele quando quiser</span><span>Sem fidelidade</span></div>
+      <a href="#planos" class="hx-more">Comparar os planos ↓</a>
     </div>
-
-    <!-- Foto de corpo inteiro -->
-    <div class="hero-visual">
-      <img src="/marketing/assets/mae-e-filhos-ao-por-do-sol.png" alt="Mãe caminhando ao pôr do sol com seus filhos">
+    <div class="hx-phone-wrap" aria-hidden="true">
+      <div class="hx-phone"><div class="hx-screen" id="hx-screen">
+        <div class="hx-top"><span class="t">Família em Dia</span><span class="av">M</span></div>
+        <div class="hx-label" id="hx-label"></div>
+        <div class="hx-input" id="hx-input"></div>
+        <div class="hx-card hx-c1" id="hx-c1"></div>
+        <div class="hx-card hx-c2" id="hx-c2"></div>
+        <div class="hx-zap"><div class="h">Família em Dia · 07:00</div><div id="hx-zap"></div></div>
+      </div></div>
     </div>
   </div>
 </section>
+<script>
+/* Primeira tela: versão por anúncio. utm_content (c02, c05, c06, c08…) ou
+   utm_campaign (farol, falta-de-tempo) escolhe o título; sem utm, "geral". */
+(function(){
+  var V={
+    geral:{h1:'Mães e pais sem tempo: <em>nunca mais</em> esqueça nada dos filhos.',
+      sub:'Prova, vacina, quem busca: o assistente lembra por você e avisa no <b>WhatsApp</b>.',
+      label:'🎙️ Do seu áudio',
+      input:'<div class="hx-wave"></div><div style="margin-top:8px;font-style:italic;color:#5E726F">"Pedro tem prova de ciências quinta às 8 e reunião de pais dia 20 às 19h."</div>',
+      c1:['Quinta · 8h20','Prova de ciências','Pedro · Escola','#5B8DEF'],
+      c2:['Terça, 20/10 · 19h','Reunião de pais','Escola','#F4A93C'],
+      zap:'🎒 Escola 7h30 · leva: Rafael<br>🏊 Natação 17h · busca: Rafael<br>📘 Prova de ciências amanhã'},
+    tempo:{h1:'Mães e pais sem tempo: pare de carregar a rotina dos filhos <em>na cabeça</em>.',
+      sub:'O app lembra de tudo e entrega o <b>dia pronto às 7h no WhatsApp</b>.',
+      label:'📋 Sua semana, organizada',
+      input:'<div style="display:flex;flex-direction:column;gap:6px;font-size:12.5px"><span>💉 Vacina da Helena · quinta</span><span>🎒 Levar cartolina azul · amanhã</span><span>🚗 Quem busca às 18h? · hoje</span></div>',
+      c1:['Hoje · 18h','Natação · busca: Rafael ✓','Helena','#2C4A2E'],
+      c2:['Quinta · 9h','Vacina da Helena','Saúde · Lembrete','#FF6B5C'],
+      zap:'🏊 Natação 17h · busca: Rafael ✓<br>🎒 Levar cartolina azul<br>💉 Vacina da Helena na quinta'},
+    audio:{h1:'Mães e pais na correria: um <em>áudio</em> e está tudo na agenda.',
+      sub:'Lembrou no trânsito? Fale. O app organiza e avisa no <b>WhatsApp</b>.',
+      label:'🎙️ Do seu áudio',
+      input:'<div class="hx-wave"></div><div style="margin-top:8px;font-style:italic;color:#5E726F">"Pediatra da Helena quinta às três e meia, levar o cartão de vacina."</div>',
+      c1:['Quinta · 15h30','Pediatra','Helena · Saúde','#FF6B5C'],
+      c2:['Lembrete','Levar o cartão de vacina','Helena','#5A8C5E'],
+      zap:'🩺 Pediatra às 15h30, Helena<br>💉 Levar o cartão de vacina<br>📚 Entregar trabalho de ciências'}
+  };
+  var MAPA={c06:'tempo',c08:'tempo','rotina-b':'tempo',tempo:'tempo','falta-de-tempo':'tempo',
+            c02:'audio',c05:'audio',farol:'audio',audio:'audio'};
+  var q=new URLSearchParams(location.search);
+  var chave=MAPA[(q.get('utm_content')||'').toLowerCase()]||MAPA[(q.get('utm_campaign')||'').toLowerCase()]||'geral';
+  var v=V[chave];
+  function $(id){return document.getElementById(id)}
+  if(chave!=='geral'){$('hx-h1').innerHTML=v.h1;$('hx-sub').innerHTML=v.sub}
+  $('hx-label').textContent=v.label;$('hx-input').innerHTML=v.input;
+  function card(el,c){el.innerHTML='<div class="q">'+c[0]+'</div><div class="o">'+c[1]+'</div><div class="w">'+c[2]+'</div>';el.style.borderLeftColor=c[3]}
+  card($('hx-c1'),v.c1);card($('hx-c2'),v.c2);$('hx-zap').innerHTML=v.zap;
+  var w=document.querySelector('.hx-wave');
+  if(w){var h='';for(var i=0;i<30;i++){h+='<i style="height:'+(8+Math.abs(Math.sin(i*1.7)*16)+Math.abs(Math.cos(i*.6)*6))+'px"></i>'}w.innerHTML=h}
+  var tela=$('hx-screen'),timers=[];
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function passo(n,t){timers.push(setTimeout(function(){var c='hx-screen';for(var i=1;i<=n;i++)c+=' s'+i;tela.className=c},t))}
+  function anima(){timers.forEach(clearTimeout);timers=[];
+    if(reduz){tela.className='hx-screen s1 s2 s3 s4';return}
+    tela.className='hx-screen';passo(1,300);passo(2,1500);passo(3,2300);passo(4,3300);timers.push(setTimeout(anima,8000))}
+  anima();
+  // registra qual versão a pessoa viu (Vercel Analytics, sem cookies)
+  try{window.va&&window.va('event',{name:'hero_versao',data:{versao:chave}})}catch(e){}
+})();
+</script>
+
 
 <!-- ============ SEÇÃO VÍDEO — MOCKUP CELULAR ============ -->
 <section class="sec" id="video-demo" style="background:var(--green-ink);padding:96px 0">
